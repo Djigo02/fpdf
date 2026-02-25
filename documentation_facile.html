@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Documentation FPDF (PHP) - Guide simple</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 24px;
+        line-height: 1.55;
+        color: #111;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0.2em 0 0.4em;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      h2 {
+        font-size: 20px;
+        margin-top: 22px;
+      }
+      h3 {
+        font-size: 16px;
+        margin-top: 18px;
+      }
+      .note {
+        background: #f4f7ff;
+        border: 1px solid #c9d7ff;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .warn {
+        background: #fff7f0;
+        border: 1px solid #ffd2a8;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .box {
+        border: 1px solid #ddd;
+        padding: 12px;
+        border-radius: 8px;
+        margin: 10px 0;
+      }
+      code,
+      kbd {
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      pre {
+        background: #0b1020;
+        color: #e6e6e6;
+        padding: 12px;
+        border-radius: 10px;
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 8px 0;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        vertical-align: top;
+      }
+      th {
+        background: #fafafa;
+      }
+      ul {
+        margin: 6px 0 6px 20px;
+      }
+      .small {
+        font-size: 13px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>FPDF (PHP) - Documentation facile à lire</h1>
+
+    <div class="note">
+      <strong>But</strong> : comprendre les éléments utilisés dans ton script
+      FPDF, avec leurs paramètres, types de valeurs possibles, et exemples.
+    </div>
+
+    <h2>1) Pré-requis</h2>
+    <div class="box">
+      <ul>
+        <li>PHP installé</li>
+        <li>
+          Pour telecharger fpdf cliquer &rarr;
+          <code
+            ><a href="https://www.fpdf.org/fr/dl.php?v=186&f=zip">fpdf</a></code
+          >
+        </li>
+        <li>
+          Decompresser le dossier et renommer le en fpdf
+          <code>fpdf186 &rAarr; fpdf</code>
+        </li>
+        <li>
+          IL y'a un fichier nommé <code>fpdf.php</code> dans ton dossier
+          <code>fpdf</code>
+        </li>
+        <li>
+          Une page PHP qui appelle la ressource
+          <code>require('fpdf/fpdf.php')</code>
+        </li>
+      </ul>
+    </div>
+
+    <h2>2) Structure minimale d’un PDF</h2>
+    <pre><code>&lt;?php
+require('fpdf.php');
+
+$pdf = new FPDF();   // 1) Crée le document
+$pdf-&gt;AddPage();     // 2) Ajoute une page
+$pdf-&gt;SetFont('Arial','',12); // 3) Choisit une police
+$pdf-&gt;Cell(0,10,'Hello PDF',0,1,'L'); // 4) Écrit du texte
+
+$pdf-&gt;Output();      // 5) Affiche ou enregistre
+?&gt;</code></pre>
+
+    <h2>3) Les éléments principaux (méthodes) utilisés</h2>
+
+    <h3>3.1) require('fpdf.php')</h3>
+    <div class="box">
+      <p>
+        <strong>Rôle</strong> : inclure la librairie FPDF pour pouvoir utiliser
+        la classe <code>FPDF</code>.
+      </p>
+      <p><strong>Paramètre</strong> :</p>
+      <ul>
+        <li>
+          <code>string</code> : chemin du fichier (ex: <code>'fpdf.php'</code>,
+          <code>'lib/fpdf.php'</code>)
+        </li>
+      </ul>
+    </div>
+
+    <h3>3.2) new FPDF(orientation, unit, format)</h3>
+    <div class="box">
+      <p><strong>Rôle</strong> : crée un objet PDF.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th>Type</th>
+            <th>Valeurs possibles</th>
+            <th>Défaut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>orientation</code></td>
+            <td>string</td>
+            <td>
+              <ul>
+                <li><code>'P'</code> : Portrait</li>
+                <li><code>'L'</code> : Landscape (paysage)</li>
+              </ul>
+            </td>
+            <td><code>'P'</code></td>
+          </tr>
+          <tr>
+            <td><code>unit</code></td>
+            <td>string</td>
+            <td>
+              <ul>
+                <li><code>'mm'</code> : millimètres</li>
+                <li><code>'cm'</code> : centimètres</li>
+                <li><code>'pt'</code> : points</li>
+                <li><code>'in'</code> : pouces</li>
+              </ul>
+            </td>
+            <td><code>'mm'</code></td>
+          </tr>
+          <tr>
+            <td><code>format</code></td>
+            <td>string | array</td>
+            <td>
+              <ul>
+                <li>
+                  Formats standards: <code>'A4'</code>, <code>'A3'</code>,
+                  <code>'Letter'</code>, <code>'Legal'</code>...
+                </li>
+                <li>
+                  Ou un tableau: <code>[largeur, hauteur]</code> selon l’unité
+                  choisie
+                </li>
+              </ul>
+            </td>
+            <td><code>'A4'</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Exemples</strong> :</p>
+      <pre><code>$pdf = new FPDF();                 // P, mm, A4
+$pdf = new FPDF('L','mm','A4');     // paysage A4
+$pdf = new FPDF('P','cm',[21,29.7]); // format personnalisé en cm</code></pre>
+    </div>
+
+    <h3>3.3) AddPage(orientation, format)</h3>
+    <div class="box">
+      <p>
+        <strong>Rôle</strong> : ajoute une nouvelle page et place le curseur au
+        début de la page.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th>Type</th>
+            <th>Valeurs possibles</th>
+            <th>Défaut</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>orientation</code></td>
+            <td>string|null</td>
+            <td>
+              <code>'P'</code> ou <code>'L'</code> (si null, garde celle du
+              document)
+            </td>
+            <td>null</td>
+          </tr>
+          <tr>
+            <td><code>format</code></td>
+            <td>string|array|null</td>
+            <td>
+              <code>'A4'</code> / <code>'Letter'</code> / <code>[w,h]</code> (si
+              null, garde le format)
+            </td>
+            <td>null</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><code>$pdf-&gt;AddPage();        // même orientation et format
+$pdf-&gt;AddPage('L');     // nouvelle page en paysage</code></pre>
+    </div>
+
+    <h3>3.4) SetFont(family, style, size)</h3>
+    <div class="box">
+      <p><strong>Rôle</strong> : définit la police utilisée pour écrire.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th>Type</th>
+            <th>Valeurs possibles</th>
+            <th>Exemples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>family</code></td>
+            <td>string</td>
+            <td>
+              <ul>
+                <li><code>'Arial'</code></li>
+                <li><code>'Helvetica'</code></li>
+                <li><code>'Times'</code></li>
+                <li><code>'Courier'</code></li>
+                <li><code>'Symbol'</code></li>
+                <li><code>'ZapfDingbats'</code></li>
+              </ul>
+            </td>
+            <td><code>SetFont('Arial',...)</code></td>
+          </tr>
+          <tr>
+            <td><code>style</code></td>
+            <td>string</td>
+            <td>
+              <ul>
+                <li><code>''</code> : normal</li>
+                <li><code>'B'</code> : gras</li>
+                <li><code>'I'</code> : italique</li>
+                <li><code>'U'</code> : souligné</li>
+                <li>
+                  Combinaisons: <code>'BI'</code>, <code>'BU'</code>,
+                  <code>'IU'</code>, <code>'BIU'</code>
+                </li>
+              </ul>
+            </td>
+            <td><code>SetFont('Times','BI',14)</code></td>
+          </tr>
+          <tr>
+            <td><code>size</code></td>
+            <td>int|float</td>
+            <td>taille en points (souvent 8 à 24, mais tu peux mettre plus)</td>
+            <td><code>12</code>, <code>16</code>, <code>10</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><code>$pdf-&gt;SetFont('Arial','',12);
+$pdf-&gt;SetFont('Arial','B',16);
+$pdf-&gt;SetFont('Times','BI',14);</code></pre>
+    </div>
+
+    <h3>3.5) Cell(w, h, txt, border, ln, align, fill, link)</h3>
+    <div class="box">
+      <p>
+        <strong>Rôle</strong> : écrit une cellule (un rectangle) qui peut
+        contenir du texte.
+      </p>
+      <p class="small">Très utile pour titres, lignes, tableaux, colonnes.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th>Type</th>
+            <th>Valeurs possibles</th>
+            <th>Effet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>w</code></td>
+            <td>float</td>
+            <td>
+              <ul>
+                <li>Nombre (ex: <code>80</code>)</li>
+                <li>
+                  <code>0</code> : prend toute la largeur restante jusqu’à la
+                  marge droite
+                </li>
+              </ul>
+            </td>
+            <td>Largeur de la cellule</td>
+          </tr>
+          <tr>
+            <td><code>h</code></td>
+            <td>float</td>
+            <td>Nombre (ex: <code>8</code>, <code>10</code>)</td>
+            <td>Hauteur de la cellule</td>
+          </tr>
+          <tr>
+            <td><code>txt</code></td>
+            <td>string</td>
+            <td>Texte à afficher</td>
+            <td>Contenu texte</td>
+          </tr>
+          <tr>
+            <td><code>border</code></td>
+            <td>int|string</td>
+            <td>
+              <ul>
+                <li><code>0</code> : pas de bordure</li>
+                <li><code>1</code> : bordure complète</li>
+                <li>
+                  <code>'L'</code>, <code>'T'</code>, <code>'R'</code>,
+                  <code>'B'</code> : côtés (ou combos)
+                </li>
+                <li>
+                  Ex: <code>'LR'</code>, <code>'TB'</code>, <code>'LTRB'</code>
+                </li>
+              </ul>
+            </td>
+            <td>Bordure autour de la cellule</td>
+          </tr>
+          <tr>
+            <td><code>ln</code></td>
+            <td>int</td>
+            <td>
+              <ul>
+                <li>
+                  <code>0</code> : reste sur la même ligne après la cellule
+                </li>
+                <li><code>1</code> : va à la ligne après la cellule</li>
+                <li>
+                  <code>2</code> : va à la ligne + revient à la marge gauche
+                  (selon version)
+                </li>
+              </ul>
+            </td>
+            <td>Contrôle le retour à la ligne</td>
+          </tr>
+          <tr>
+            <td><code>align</code></td>
+            <td>string</td>
+            <td>
+              <ul>
+                <li><code>'L'</code> : gauche</li>
+                <li><code>'C'</code> : centre</li>
+                <li><code>'R'</code> : droite</li>
+                <li><code>'J'</code> : justifié (plutôt via MultiCell)</li>
+              </ul>
+            </td>
+            <td>Alignement du texte</td>
+          </tr>
+          <tr>
+            <td><code>fill</code></td>
+            <td>bool</td>
+            <td><code>true</code> ou <code>false</code></td>
+            <td>Remplit l’arrière-plan (couleur via SetFillColor)</td>
+          </tr>
+          <tr>
+            <td><code>link</code></td>
+            <td>string|int</td>
+            <td>URL ou identifiant de lien interne</td>
+            <td>Rend le texte cliquable</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><code>// Titre centré, sur toute la largeur (w=0)
+$pdf-&gt;Cell(0, 10, 'Rapport de Vente', 0, 1, 'C');
+
+// Tableau: 3 colonnes
+$pdf-&gt;Cell(80, 8, 'Produit', 1, 0);
+$pdf-&gt;Cell(30, 8, 'Quantite', 1, 0);
+$pdf-&gt;Cell(40, 8, 'Prix', 1, 1);</code></pre>
+    </div>
+
+    <h3>3.6) Ln(h)</h3>
+    <div class="box">
+      <p>
+        <strong>Rôle</strong> : fait un saut de ligne (descend le curseur
+        verticalement).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th>Type</th>
+            <th>Valeurs possibles</th>
+            <th>Effet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>h</code></td>
+            <td>float|null</td>
+            <td>
+              <ul>
+                <li>
+                  Nombre: <code>5</code>, <code>10</code>, <code>2</code>...
+                </li>
+                <li>
+                  null: avance d’une hauteur par défaut (dépend de la police)
+                </li>
+              </ul>
+            </td>
+            <td>Espacement vertical</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><code>$pdf-&gt;Ln(5);  // descend de 5 (mm si l'unité est mm)
+$pdf-&gt;Ln(10); // espace plus grand</code></pre>
+    </div>
+
+    <h3>3.7) Output(dest, name, isUTF8)</h3>
+    <div class="box">
+      <p>
+        <strong>Rôle</strong> : finalise le PDF et l’envoie (navigateur) ou
+        l’enregistre (serveur).
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Paramètre</th>
+            <th>Type</th>
+            <th>Valeurs possibles</th>
+            <th>Effet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>dest</code></td>
+            <td>string</td>
+            <td>
+              <ul>
+                <li><code>'I'</code> : affiche dans le navigateur</li>
+                <li><code>'D'</code> : force le téléchargement</li>
+                <li>
+                  <code>'F'</code> : enregistre dans un fichier sur le serveur
+                </li>
+                <li>
+                  <code>'S'</code> : renvoie le PDF en chaîne (string) (utile
+                  pour email)
+                </li>
+              </ul>
+            </td>
+            <td>Destination de sortie</td>
+          </tr>
+          <tr>
+            <td><code>name</code></td>
+            <td>string</td>
+            <td>Nom du fichier (ex: <code>'rapport.pdf'</code>)</td>
+            <td>Nom affiché/téléchargé</td>
+          </tr>
+          <tr>
+            <td><code>isUTF8</code></td>
+            <td>bool</td>
+            <td><code>true</code> ou <code>false</code> (selon version)</td>
+            <td>Indique si le nom est en UTF-8</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <pre><code>$pdf-&gt;Output('I', 'rapport.pdf'); // afficher
+$pdf-&gt;Output('D', 'rapport.pdf'); // télécharger
+$pdf-&gt;Output('F', __DIR__ . '/rapport.pdf'); // sauver sur serveur</code></pre>
+
+      <div class="warn">
+        <strong>Important</strong> : avant <code>Output()</code>, évite tout
+        <code>echo</code> ou espaces envoyés au navigateur, sinon le PDF peut
+        être corrompu.
+      </div>
+    </div>
+
+    <h2>4) Types de valeurs à retenir (résumé rapide)</h2>
+    <div class="box">
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Exemples</th>
+            <th>Où on le voit souvent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>string</code></td>
+            <td>
+              <code>'Arial'</code>, <code>'P'</code>, <code>'A4'</code>,
+              <code>'rapport.pdf'</code>
+            </td>
+            <td>polices, orientation, format, texte, alignements</td>
+          </tr>
+          <tr>
+            <td><code>int</code></td>
+            <td>
+              <code>0</code>, <code>1</code>, <code>2</code>, <code>16</code>
+            </td>
+            <td>bordure (0/1), ln (0/1), taille police</td>
+          </tr>
+          <tr>
+            <td><code>float</code></td>
+            <td><code>8</code>, <code>10.5</code>, <code>80</code></td>
+            <td>largeur/hauteur de Cell, Ln</td>
+          </tr>
+          <tr>
+            <td><code>bool</code></td>
+            <td><code>true</code>, <code>false</code></td>
+            <td>fill dans Cell, options Output</td>
+          </tr>
+          <tr>
+            <td><code>array</code></td>
+            <td><code>[210,297]</code></td>
+            <td>format personnalisé</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>5) Mini-exemple expliqué (tableau)</h2>
+    <div class="box">
+      <pre><code>// Entête du tableau (en gras)
+$pdf-&gt;SetFont('Arial','B',12);
+$pdf-&gt;Cell(80, 8, 'Produit', 1, 0);   // w=80, h=8, bordure=1, pas de saut de ligne
+$pdf-&gt;Cell(30, 8, 'Quantite', 1, 0);  // w=30
+$pdf-&gt;Cell(40, 8, 'Prix', 1, 1);      // ln=1: saut de ligne à la fin
+
+// Ligne 1 (normal)
+$pdf-&gt;SetFont('Arial','',12);
+$pdf-&gt;Cell(80, 8, 'Clavier', 1, 0);
+$pdf-&gt;Cell(30, 8, '2', 1, 0);
+$pdf-&gt;Cell(40, 8, '10 000 FCFA', 1, 1);</code></pre>
+      <p class="small">
+        Le curseur PDF avance de gauche à droite à chaque <code>Cell()</code>.
+        Quand <code>ln=1</code>, il revient automatiquement à la ligne suivante.
+      </p>
+    </div>
+
+    <h2>6) Astuce utile (accents)</h2>
+    <div class="warn">
+      <p>
+        FPDF classique n’aime pas toujours les accents en UTF-8. Solution simple
+        : convertir le texte.
+      </p>
+      <pre><code>$texte = iconv('UTF-8', 'ISO-8859-1//TRANSLIT', "Élève Sénégalais");
+$pdf-&gt;Cell(0, 8, $texte, 0, 1);</code></pre>
+    </div>
+
+    <h2>7) Checklist pour éviter les bugs</h2>
+    <div class="box">
+      <ul>
+        <li>
+          Ne rien afficher (pas de <code>echo</code>) avant
+          <code>Output()</code>
+        </li>
+        <li>Toujours appeler <code>AddPage()</code> avant d’écrire</li>
+        <li>
+          Définir une police avec <code>SetFont()</code> avant
+          <code>Cell()</code>
+        </li>
+        <li>Si accents bizarres, utiliser <code>iconv()</code></li>
+      </ul>
+    </div>
+
+    <div class="note">
+      Tu peux maintenant documenter et maîtriser chaque élément du code.
+      Prochaine étape : logo, en-tête/pied de page, et données dynamiques
+      (MySQL).
+    </div>
+  </body>
+</html>
